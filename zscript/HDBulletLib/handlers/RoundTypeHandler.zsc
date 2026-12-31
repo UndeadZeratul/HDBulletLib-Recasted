@@ -199,13 +199,13 @@ class HDBLRoundTypeHandler : StaticEventHandler {
             fumbledName:      'HDFumbling4GS',
             casingName:       'HD4GSBrass',
             singlePickupName: 'HDFumbled4GS',
-            // bundlePickupName: 'None',
-            // boxPickupName:    'None',
-            // bundleAmt:        -1,
-            // boxAmt:           -1,
-            singleSprite:     "4GS1A0" //,
-            // bundleSprite:     "",
-            // boxSprite:        "",
+            bundlePickupName: 'HD4GSPickup',
+            boxPickupName:    'hd$GSBox',
+            bundleAmt:        4,
+            boxAmt:           25,
+            singleSprite:     "4GS1A0",
+            bundleSprite:     "4GPAB0",
+            boxSprite:        "4GBXB0" //,
             // numProjectiles:   1
         ));
 
