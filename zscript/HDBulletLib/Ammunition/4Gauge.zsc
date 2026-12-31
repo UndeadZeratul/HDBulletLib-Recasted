@@ -32,6 +32,10 @@ class HD4GSAmmo : HDRoundAmmo {
 		hdpickup.bulk ENC_4GS;
 		inventory.icon "4GS1A0";
 	}
+	
+	override void SplitPickup() {
+		SplitPickupBoxableRound(4, 25, "HD4GSBox", "4GPAB0", "4GS1A0");
+	}
 
 	states {
 		spawn:
