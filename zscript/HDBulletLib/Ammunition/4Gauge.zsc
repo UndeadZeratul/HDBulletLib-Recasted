@@ -181,6 +181,49 @@ class HDFumbled4GS : IdleDummy {
 	}
 }
 
+class HD4GSBox : HDUPK
+{
+	Default
+	{
+		scale 0.4;
+		HDUPK.Amount 25;
+		HDUPK.PickupSound "weapons/pocket";
+		HDUPK.PickupMessage "$PICKUP_4GSBOX";
+		HDUPK.PickupType "HD4GSAmmo";
+	}
+
+	States
+	{
+		Spawn:
+			4GBX B -1;
+			Stop;
+	}
+}
+
+class HD4GSPickup : IdleDummy
+{
+	Default
+	{
+		//$Category "Ammo/Hideous Destructor/"
+		//$Title "Four 4 Gauge Shotgun Slugs"
+		//$Sprite "4GPAA0"
+	}
+
+	States
+	{
+		Spawn:
+			4GPA A 0 NoDelay
+			{
+				let iii = hdpickup(Spawn("HD4GSAmmo", pos, ALLOW_REPLACE));
+				if (iii) {
+					HDF.transferSpecials(self, iii, HDF.TS_ALL);
+					iii.amount = 4;
+				}
+			}
+			Stop;
+	}
+}
+
 class HD4GSSpawn : IdleDummy {
 	states {
 		spawn:
