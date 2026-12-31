@@ -72,8 +72,10 @@ class HDSpent4GSb : HDUPK {
 
 	states {
 		spawn:
-			E4GS ABCDEFGH 2;
-			loop;
+			E4GS ABCDEFGH 2 {
+				if(bseesdaggers)angle-=45;else angle+=45;
+				if(pos.z-floorz<2&&abs(vel.z)<2.)setstatelabel("death");
+			}wait;
 		death:
 			E4GS A -1 {
 				if(hdmath.deathmatchclutter())A_SetTics(140);

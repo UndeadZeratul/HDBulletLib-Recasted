@@ -83,8 +83,10 @@ class HDSpent4GBb : HDUPK {
 
 	states {
 		spawn:
-			400S ABCDEFGH 2;
-			loop;
+			400S ABCDEFGH 2{
+				if(bseesdaggers)angle-=45;else angle+=45;
+				if(pos.z-floorz<2&&abs(vel.z)<2.)setstatelabel("death");
+			}wait;
 		death:
 			400S A -1 {
 				if(hdmath.deathmatchclutter())A_SetTics(140);
