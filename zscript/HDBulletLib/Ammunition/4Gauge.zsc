@@ -218,7 +218,7 @@ class HD4GSPickup : IdleDummy
 	States
 	{
 		Spawn:
-			4GPA A 0 NoDelay
+			4GPA B 0 NoDelay
 			{
 				let iii = hdpickup(Spawn("HD4GSAmmo", pos, ALLOW_REPLACE));
 				if (iii) {
