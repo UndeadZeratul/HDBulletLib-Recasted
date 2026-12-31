@@ -1,0 +1,52 @@
+class HDBLRoundTypeService : Service {
+
+    Map<name, HDBLRoundType> roundTypes;
+
+    override int GetInt (String request, String stringArg = "", int intArg = 0, double doubleArg = 0.0, Object objectArg = null) {
+        name req = request;
+        switch (req) {
+            case 'isRoundTypeRegistered':
+                return isRoundTypeRegistered(stringArg);
+            default:
+                return 0;
+        }
+    }
+
+    override Object GetObject (String request, String stringArg = "", int intArg = 0, double doubleArg = 0.0, Object objectArg = null) {
+        name req = request;
+        switch (req) {
+            case 'getRoundType':
+                return getRoundType(stringArg);
+            default:
+                return null;
+        }
+    }
+
+    override int GetIntUI (String request, String stringArg = "", int intArg = 0, double doubleArg = 0.0, Object objectArg = null) {
+        name req = request;
+        switch (req) {
+            case 'isRoundTypeRegistered':
+                return isRoundTypeRegistered(stringArg);
+            default:
+                return 0;
+        }
+    }
+
+    override Object GetObjectUI (String request, String stringArg = "", int intArg = 0, double doubleArg = 0.0, Object objectArg = null) {
+        name req = request;
+        switch (req) {
+            case 'getRoundType':
+                return getRoundType(stringArg);
+            default:
+                return null;
+        }
+    }
+
+    clearscope bool isRoundTypeRegistered(name roundType) {
+        return map.checkKey(roundType);
+    }
+
+    clearscope Object getRoundType(name roundType) {
+        return map.getIfExists(roundType);
+    }
+}
