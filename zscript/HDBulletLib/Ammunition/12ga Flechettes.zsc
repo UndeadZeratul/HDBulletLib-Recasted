@@ -90,7 +90,10 @@ class HDSpentFlechetteShellb : HDUPK {
         HDUPK.pickupType "HDFlechetteShellBrass";
     }
 
-    override void A_HDUPKGive() { if (hdb_nocasingpickup) super.A_HDUPKGive(); }
+	override bool onGrab(Actor grabber)
+	{
+		return super.onGrab(grabber) && hdb_casing_allowpickup;
+	}
 
     states {
         spawn:

@@ -228,11 +228,10 @@ class HD4GBPickup : IdleDummy
 			4GPA A 0 NoDelay
 			{
 				let iii = hdpickup(Spawn("HD4GBAmmo", pos, ALLOW_REPLACE));
-				iii.amount = 4;
-				iii.special = special;
-				iii.ChangeTID(tid);
-				iii.angle = angle;
-				iii.vel = vel;
+				if (iii) {
+					HDF.transferSpecials(self, iii, HDF.TS_ALL);
+					iii.amount = 4;
+				}
 			}
 			Stop;
 	}
